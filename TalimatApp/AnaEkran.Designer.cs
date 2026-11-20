@@ -1,4 +1,4 @@
-﻿namespace TalimatApp
+namespace TalimatApp
 {
     partial class AnaEkran
     {
@@ -32,6 +32,8 @@
             btnTalimatEkle = new Button();
             btnTalimatKaldır = new Button();
             btnSorgu = new Button();
+            lblAboneNo = new Label();
+            tbxAboneNo = new TextBox();
             SuspendLayout();
             // 
             // btnAdmin
@@ -40,9 +42,9 @@
             btnAdmin.Name = "btnAdmin";
             btnAdmin.Size = new Size(274, 149);
             btnAdmin.TabIndex = 0;
-            btnAdmin.Text = "Amin Panel";
+            btnAdmin.Text = "Admin Panel";
             btnAdmin.UseVisualStyleBackColor = true;
-            btnAdmin.Click += this.button1_Click;
+            btnAdmin.Click += btnAdmin_Click;
             // 
             // btnTalimatEkle
             // 
@@ -52,6 +54,7 @@
             btnTalimatEkle.TabIndex = 1;
             btnTalimatEkle.Text = "Talimat Ekle";
             btnTalimatEkle.UseVisualStyleBackColor = true;
+            btnTalimatEkle.Click += btnTalimatEkle_Click;
             // 
             // btnTalimatKaldır
             // 
@@ -61,6 +64,7 @@
             btnTalimatKaldır.TabIndex = 2;
             btnTalimatKaldır.Text = "Talimat Kaldır";
             btnTalimatKaldır.UseVisualStyleBackColor = true;
+            btnTalimatKaldır.Click += btnTalimatKaldır_Click;
             // 
             // btnSorgu
             // 
@@ -70,19 +74,37 @@
             btnSorgu.TabIndex = 3;
             btnSorgu.Text = "Sorgu";
             btnSorgu.UseVisualStyleBackColor = true;
+            btnSorgu.Click += btnSorgu_Click;
+            // 
+            // lblAboneNo
+            // 
+            lblAboneNo.AutoSize = true;
+            lblAboneNo.Location = new Point(67, 205);
+            lblAboneNo.Name = "lblAboneNo";
+            lblAboneNo.Size = new Size(61, 15);
+            lblAboneNo.TabIndex = 4;
+            lblAboneNo.Text = "Abone No";
+            // 
+            // tbxAboneNo
+            // 
+            tbxAboneNo.Location = new Point(67, 223);
+            tbxAboneNo.Name = "tbxAboneNo";
+            tbxAboneNo.Size = new Size(671, 23);
+            tbxAboneNo.TabIndex = 5;
             // 
             // AnaEkran
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(786, 450);
+            Controls.Add(tbxAboneNo);
+            Controls.Add(lblAboneNo);
             Controls.Add(btnSorgu);
             Controls.Add(btnTalimatKaldır);
             Controls.Add(btnTalimatEkle);
             Controls.Add(btnAdmin);
             Name = "AnaEkran";
-            Text = "Form1";
-            Load += Form1_Load;
+            Text = "Talimat";
             ResumeLayout(false);
         }
 
@@ -92,5 +114,7 @@
         private Button btnTalimatEkle;
         private Button btnTalimatKaldır;
         private Button btnSorgu;
+        private Label lblAboneNo;
+        private TextBox tbxAboneNo;
     }
 }
