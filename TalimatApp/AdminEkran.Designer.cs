@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             btnAdd = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            btnUpdate = new Button();
+            btnDelete = new Button();
             dgwAbones = new DataGridView();
             tbxName = new TextBox();
             tbxKurumKodu = new TextBox();
@@ -51,24 +51,27 @@
             btnAdd.TabIndex = 0;
             btnAdd.Text = "Ekle";
             btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
             // 
-            // button2
+            // btnUpdate
             // 
-            button2.Location = new Point(738, 371);
-            button2.Name = "button2";
-            button2.Size = new Size(141, 55);
-            button2.TabIndex = 1;
-            button2.Text = "Güncelle";
-            button2.UseVisualStyleBackColor = true;
+            btnUpdate.Location = new Point(738, 371);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(141, 55);
+            btnUpdate.TabIndex = 1;
+            btnUpdate.Text = "Güncelle";
+            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click;
             // 
-            // button3
+            // btnDelete
             // 
-            button3.Location = new Point(632, 442);
-            button3.Name = "button3";
-            button3.Size = new Size(146, 55);
-            button3.TabIndex = 2;
-            button3.Text = "Sil";
-            button3.UseVisualStyleBackColor = true;
+            btnDelete.Location = new Point(632, 442);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(146, 55);
+            btnDelete.TabIndex = 2;
+            btnDelete.Text = "Sil";
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // dgwAbones
             // 
@@ -77,6 +80,7 @@
             dgwAbones.Name = "dgwAbones";
             dgwAbones.Size = new Size(918, 321);
             dgwAbones.TabIndex = 3;
+            dgwAbones.SelectionChanged += dgwAbones_SelectionChanged;
             // 
             // tbxName
             // 
@@ -116,6 +120,7 @@
             // 
             tbxAboneNo.Location = new Point(27, 459);
             tbxAboneNo.Name = "tbxAboneNo";
+            tbxAboneNo.ReadOnly = true;
             tbxAboneNo.Size = new Size(426, 23);
             tbxAboneNo.TabIndex = 8;
             // 
@@ -150,7 +155,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(958, 551);
+            ClientSize = new Size(961, 564);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -160,8 +165,8 @@
             Controls.Add(tbxKurumKodu);
             Controls.Add(tbxName);
             Controls.Add(dgwAbones);
-            Controls.Add(button3);
-            Controls.Add(button2);
+            Controls.Add(btnDelete);
+            Controls.Add(btnUpdate);
             Controls.Add(btnAdd);
             Name = "AdminEkran";
             Text = "AdminEkran";
@@ -174,8 +179,8 @@
         #endregion
 
         private Button btnAdd;
-        private Button button2;
-        private Button button3;
+        private Button btnUpdate;
+        private Button btnDelete;
         private DataGridView dgwAbones;
         private TextBox tbxName;
         private TextBox tbxKurumKodu;
