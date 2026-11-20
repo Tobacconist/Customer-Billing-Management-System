@@ -79,7 +79,7 @@
             }
         }
 
-        private void dgwAbones_SelectionChanged(object sender, EventArgs e)
+        private void dgwAbones_CurrentCellChanged(object sender, EventArgs e)
         {
             var secili = SeciliAbone();
             if (secili == null) return;

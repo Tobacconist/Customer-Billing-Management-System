@@ -80,7 +80,7 @@
             dgwAbones.Name = "dgwAbones";
             dgwAbones.Size = new Size(918, 321);
             dgwAbones.TabIndex = 3;
-            dgwAbones.SelectionChanged += dgwAbones_SelectionChanged;
+            dgwAbones.CurrentCellChanged += dgwAbones_CurrentCellChanged;
             // 
             // tbxName
             // 
