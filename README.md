@@ -1,4 +1,4 @@
-# TalimatApp
+# Customer-Billing-Management-System
 
 A small Windows Forms application for tracking subscribers and whether each one has an automatic payment instruction ("talimat") set up for their bills.
 
