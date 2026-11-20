@@ -1,35 +1,23 @@
-#  Customer Billing Management System
+# TalimatApp
 
-> A desktop application developed to automate and manage customer billing and payment instructions. 
+Abonelerin fatura ve otomatik ödeme talimatı durumunu takip eden küçük bir Windows Forms uygulaması.
 
-This project was developed during my software engineering internship to gain hands-on experience with **C# Windows Forms**, **Entity Framework**, and relational database management. It focuses on managing subscriber data and ensuring strict logical constraints are met when adding or removing automatic payment instructions.
+- **Admin Panel:** abone ekleme, güncelleme, silme ve listeleme.
+- **Sorgu:** abone numarasına göre abone bilgisini gösterir.
+- **Talimat Ekle / Talimat Kaldır:** abone numarasıyla talimat durumunu açar veya kapatır.
 
-##  Key Features & Business Logic
+## Teknik tercihler
 
-* **Full CRUD Operations:** Built an administrative dashboard (`AdminEkran`) to seamlessly Create, Read, Update, and Delete customer records from a SQL Server database.
-* **Data Access Layer (DAL):** Separated database queries into a dedicated `TalimatDal` class to keep the code organized, modular, and maintainable.
-* **Form Validations & Constraints:** Programmed business logic to check constraints before executing actions. For example, a user cannot add an automatic payment instruction if they don't have an active bill, and duplicate instructions are prevented.
-* **Interactive UI/UX:** Designed intuitive forms where data selected from a DataGridView automatically populates input fields for quick and easy editing.
+- .NET 10, Windows Forms.
+- Entity Framework 6 (6.5.1). Veri erişimi `TalimatDal` içinde, form kodu doğrudan context kullanmaz.
+- Bağlantı ayarı `App.config` içindeki `TalimatDb` girdisinde. Varsayılan olarak SQL Server LocalDB kullanılır; veritabanı ilk çalıştırmada kendiliğinden oluşur.
 
-##  Built With
+## Yerelde çalıştırma
 
-* **Language:** C#
-* **Framework:** .NET Framework (Windows Forms)
-* **ORM:** Entity Framework 6 (ADO.NET foundations)
-* **Database:** SQL Server (Database: `TalimatList`)
+Gereksinimler: .NET 10 SDK ve SQL Server LocalDB (Visual Studio ile gelir).
 
-##  Development Process & Observations
+```
+dotnet run --project TalimatApp
+```
 
-One of the main challenges during this project was establishing a smooth connection between the Windows Forms UI and the SQL database using Entity Framework. By configuring a robust context class (`TalimatContext`) and separating my database operations into a Data Access Layer, I achieved a clean and efficient data flow. Additionally, debugging the validation rules for the `TalimatEkle` (Add Order) feature significantly improved my problem-solving skills.
-
-##  Screenshots
-
-*(Projenin çalıştığını gösteren 1-2 ekran görüntüsünü buraya ekleyebilirsin. Elindeki eski fotoğrafları veya staj raporundaki görüntüleri kullanabilirsin.)*
-
-##  How to Run Locally
-
-1. Clone the repository to your local machine.
-2. Open the `.sln` file in **Visual Studio**.
-3. Ensure the `EntityFramework` NuGet package (by Microsoft) is installed.
-4. Check the `App.config` file to ensure the connection string points to your LocalDB.
-5. Press `F5` to run the application.
+Başka bir SQL Server kullanmak için `TalimatApp/App.config` içindeki `connectionString` değerini değiştirin.
